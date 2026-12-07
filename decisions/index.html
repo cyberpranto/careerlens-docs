@@ -1,0 +1,2002 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the CareerLens prototype is built: where every piece of code lives, how a request travels, why each boundary is where it is, and what is deliberately not finished.">
+      
+      
+        <meta name="author" content="Pranto Mridha">
+      
+      
+        <link rel="canonical" href="https://cyberpranto.github.io/careerlens-docs/decisions/">
+      
+      
+        <link rel="prev" href="../testing/gates/">
+      
+      
+        <link rel="next" href="../reference/api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Decisions - CareerLens — Project Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../styles.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decisions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CareerLens — Project Documentation" class="md-header__button md-logo" aria-label="CareerLens — Project Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CareerLens — Project Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decisions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CareerLens — Project Documentation" class="md-nav__button md-logo" aria-label="CareerLens — Project Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CareerLens — Project Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/request-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A request, end to end
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code walkthroughs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Code walkthroughs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/frontend-screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The API client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/backend-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/route-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The seven route modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/matching-rubric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The matching rubric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/data-rights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data rights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and gates
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testing and gates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-keep-the-demo-workspace-and-the-real-backend-separate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Keep the demo workspace and the real backend separate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-no-service-or-repository-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. No service or repository layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tests-run-on-postgresql-never-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tests run on PostgreSQL, never SQLite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-a-rubric-not-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. A rubric, not a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-withhold-the-score-instead-of-inventing-0-or-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Withhold the score instead of inventing 0 or 100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-version-anything-a-third-party-relies-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Version anything a third party relies on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-erasure-leaves-a-tombstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Erasure leaves a tombstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-destructive-confirmation-travels-in-the-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The destructive confirmation travels in the body
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-foreign-resources-answer-404-not-403" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Foreign resources answer 404, not 403
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-head-is-a-separate-hidden-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. HEAD is a separate hidden route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-split-the-router-by-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Split the router by slice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-hash-routing-inside-the-demo-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Hash routing inside the demo workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-no-loadingtsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. No loading.tsx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-no-frontend-unit-test-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. No frontend unit-test suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-ci-exists-but-is-called-unproven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. CI exists, but is called unproven
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-the-documentation-site-has-its-own-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. The documentation site has its own interpreter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-reference-pages-are-generated-not-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Reference pages are generated, not written
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descoped-deliberately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descoped, deliberately
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-keep-the-demo-workspace-and-the-real-backend-separate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Keep the demo workspace and the real backend separate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-no-service-or-repository-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. No service or repository layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tests-run-on-postgresql-never-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tests run on PostgreSQL, never SQLite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-a-rubric-not-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. A rubric, not a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-withhold-the-score-instead-of-inventing-0-or-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Withhold the score instead of inventing 0 or 100
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-version-anything-a-third-party-relies-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Version anything a third party relies on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-erasure-leaves-a-tombstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Erasure leaves a tombstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-destructive-confirmation-travels-in-the-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The destructive confirmation travels in the body
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-foreign-resources-answer-404-not-403" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Foreign resources answer 404, not 403
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-head-is-a-separate-hidden-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. HEAD is a separate hidden route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-split-the-router-by-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Split the router by slice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-hash-routing-inside-the-demo-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Hash routing inside the demo workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-no-loadingtsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. No loading.tsx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-no-frontend-unit-test-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. No frontend unit-test suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-ci-exists-but-is-called-unproven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. CI exists, but is called unproven
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-the-documentation-site-has-its-own-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. The documentation site has its own interpreter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-reference-pages-are-generated-not-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Reference pages are generated, not written
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descoped-deliberately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descoped, deliberately
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">#</a></h1>
+<p>Each entry records a decision that shaped the code, the reason it was made, and
+what it costs. Costs are included because a decision without a downside is
+usually a description, not a decision.</p>
+<h2 id="1-keep-the-demo-workspace-and-the-real-backend-separate">1. Keep the demo workspace and the real backend separate<a class="headerlink" href="#1-keep-the-demo-workspace-and-the-real-backend-separate" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>/</code> and <code>/admin</code> never call the API. <code>/live</code> is the only screen
+that does.</p>
+<p><strong>Reason.</strong> The thesis evaluates whether the flows, vocabulary and honesty
+statements work for a fresh graduate in Bangladesh. Connecting the demo to the
+API would have changed the question to "is this backend correct?", and there was
+time to answer one question properly.</p>
+<p><strong>Cost.</strong> Two sources of truth. A page (<code>/blueprint</code>) exists to explain the
+future API by hand. A reviewer must look at <code>/live</code> to see the backend working.</p>
+<h2 id="2-no-service-or-repository-layer">2. No service or repository layer<a class="headerlink" href="#2-no-service-or-repository-layer" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> Business rules live in the route module that applies them.
+<code>app/services/</code> and <code>app/repositories/</code> stay empty.</p>
+<p><strong>Reason.</strong> Every rule has one caller. <code>publish_vacancy</code> is the only place that
+checks "verified organization before publish". A service method would add a file
+to open without removing a responsibility from anywhere.</p>
+<p><strong>Cost.</strong> Route modules are long (the largest is 719 lines). That is mitigated
+by slicing by business area, not by technical role, and by extracting only
+names with a second caller into <code>shared.py</code>.</p>
+<h2 id="3-tests-run-on-postgresql-never-sqlite">3. Tests run on PostgreSQL, never SQLite<a class="headerlink" href="#3-tests-run-on-postgresql-never-sqlite" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>tests/conftest.py</code> force-sets a disposable PostgreSQL URL before
+any app import.</p>
+<p><strong>Reason.</strong> The suite's job is to test the constraints that ship: native enums,
+partial unique indexes, <code>RESTRICT</code> foreign keys, <code>numeric(12,2)</code> overflow, RLS.
+SQLite has none of them, so a green suite would prove less than it appears to.</p>
+<p><strong>Cost.</strong> A contributor needs the bundled cluster running. CI therefore needs a
+PostgreSQL service, which is one more moving part than an in-memory database.</p>
+<h2 id="4-a-rubric-not-a-model">4. A rubric, not a model<a class="headerlink" href="#4-a-rubric-not-a-model" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> The score is four weighted components over stored data, versioned
+as <code>match-rubric-v1</code>. No field is named probability, likelihood or confidence.</p>
+<p><strong>Reason.</strong> With no labelled outcome data, any "prediction" would be a
+confidence trick. A rubric can be explained, recomputed and challenged, which is
+what the project actually claims.</p>
+<p><strong>Cost.</strong> The score is not calibrated against hiring outcomes and cannot be.
+The UI must keep saying so, because a number with a percent sign invites the
+wrong reading.</p>
+<h2 id="5-withhold-the-score-instead-of-inventing-0-or-100">5. Withhold the score instead of inventing 0 or 100<a class="headerlink" href="#5-withhold-the-score-instead-of-inventing-0-or-100" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> Zero profile skills or zero vacancy requirements produces
+<code>score: null</code>, <code>score_status: insufficient_evidence</code>, with all four component
+rows stored.</p>
+<p><strong>Reason.</strong> "No comparison was possible" and "the candidate matched nothing" are
+different facts. Storing 0 would mislabel the first as the second.</p>
+<p><strong>Cost.</strong> Every consumer must handle <code>null</code>. The API and the panel do; a future
+client that assumes a number would break, which is why the type is
+<code>number | null</code>.</p>
+<h2 id="6-version-anything-a-third-party-relies-on">6. Version anything a third party relies on<a class="headerlink" href="#6-version-anything-a-third-party-relies-on" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> Profile versions and vacancy versions are immutable once
+confirmed/published. An application snapshots both ids and the revision number.</p>
+<p><strong>Reason.</strong> An employer's record must show the evidence that was actually
+submitted. If editing a profile rewrote past applications, the record would be a
+lie.</p>
+<p><strong>Cost.</strong> More tables, more joins, and an erasure algorithm that must anonymise
+rather than delete referenced rows. Reopen for a closed vacancy is deferred
+because it needs a new version policy.</p>
+<h2 id="7-erasure-leaves-a-tombstone">7. Erasure leaves a tombstone<a class="headerlink" href="#7-erasure-leaves-a-tombstone" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>DELETE /me</code> clears the auth anchor, deletes derived rows,
+anonymises referenced versions, withdraws open applications, and keeps the
+profile row as <code>status = erased</code>.</p>
+<p><strong>Reason.</strong> Applications and their append-only events reference the profile. A
+hard delete would either cascade away the employer's history or fail on the
+foreign key. The candidate's personal data is removed; the fact that a
+transaction happened is not the candidate's personal data.</p>
+<p><strong>Cost.</strong> "Terminal" needed careful wording (QA F-09): the erased row is
+terminal, but the Supabase account can create a new profile. Organization
+memberships are retained by contract, which a reader may find surprising until
+they see the reason.</p>
+<h2 id="8-the-destructive-confirmation-travels-in-the-body">8. The destructive confirmation travels in the body<a class="headerlink" href="#8-the-destructive-confirmation-travels-in-the-body" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>DELETE /me</code> requires <code>{"confirm": "DELETE"}</code>, validated by a
+<code>Literal</code> with <code>extra="forbid"</code>.</p>
+<p><strong>Reason.</strong> A query string is retained in access logs, proxy logs and browser
+history. A word that destroys an account should not sit in a URL. The body is
+also where a schema can reject a typo before any work starts.</p>
+<p><strong>Cost.</strong> <code>curl</code> examples are slightly longer, and a client must send
+<code>Content-Type: application/json</code>. The OpenAPI document now declares a body for
+<code>DELETE</code>, which some code generators handle less gracefully than for <code>POST</code>.</p>
+<h2 id="9-foreign-resources-answer-404-not-403">9. Foreign resources answer 404, not 403<a class="headerlink" href="#9-foreign-resources-answer-404-not-403" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> A non-member, a missing organization and a missing vacancy all
+return the same 404 body. Only a genuine member with the wrong role gets 403.</p>
+<p><strong>Reason.</strong> A 403 on a resource you cannot see confirms that it exists. The
+route family would become an enumeration oracle.</p>
+<p><strong>Cost.</strong> A legitimate user who mistypes an organization id gets "not found"
+rather than "you are not a member", which is less helpful. The tests assert the
+identical bodies so a future refactor cannot quietly improve the message and
+reopen the leak.</p>
+<h2 id="10-head-is-a-separate-hidden-route">10. <code>HEAD</code> is a separate hidden route<a class="headerlink" href="#10-head-is-a-separate-hidden-route" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>_HeadAwareRouter</code> registers a second route for <code>HEAD</code> with
+<code>include_in_schema=False</code> instead of adding <code>HEAD</code> to the GET route's methods.</p>
+<p><strong>Reason.</strong> One route carrying both methods made FastAPI emit two operations
+with the same <code>operationId</code> for every GET — eleven duplicates in a document that
+requires uniqueness. Client generators key on that field.</p>
+<p><strong>Cost.</strong> The route table has hidden twins, so a debugger stepping through
+routing sees two entries per GET. The OpenAPI document stays clean, which is the
+property that matters.</p>
+<h2 id="11-split-the-router-by-slice">11. Split the router by slice<a class="headerlink" href="#11-split-the-router-by-slice" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> One 2,600-line API module became seven slice modules plus
+<code>shared.py</code>, with <code>v1.py</code> as a 32-line aggregator.</p>
+<p><strong>Reason.</strong> A diff in one slice touched a file every other slice lived in, and
+reading one slice meant scrolling past five others.</p>
+<p><strong>Cost.</strong> Imports and shared helpers must be kept honest. The split was verified
+mechanically: the OpenAPI document before and after has the same 28 non-HEAD
+operations and zero changed operations, so this was a move, not a rewrite.</p>
+<h2 id="12-hash-routing-inside-the-demo-workspace">12. Hash routing inside the demo workspace<a class="headerlink" href="#12-hash-routing-inside-the-demo-workspace" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> The eleven workspace page names (six candidate, four company, plus
+the shared <code>settings</code> and <code>blueprint</code> views) and the five admin pages are
+<code>#mode/page</code>, not file routes.</p>
+<p><strong>Reason.</strong> Each page is a state permutation over one data store. Real routes
+would mean a router dependency or a dozen files re-reading the same
+<code>localStorage</code> key.</p>
+<p><strong>Cost.</strong> The URL is <code>/#candidate/jobs</code>, which is acceptable for a prototype and
+would not be for a public product. Deep links and back/forward still work.</p>
+<h2 id="13-no-loadingtsx">13. No <code>loading.tsx</code><a class="headerlink" href="#13-no-loadingtsx" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> The App Router has <code>error.tsx</code> and <code>not-found.tsx</code> but no root
+loading boundary.</p>
+<p><strong>Reason.</strong> Every route is a client component reading <code>localStorage</code> or
+fixtures. There is no server-side suspense gap to fill; a loading file would
+flash with nothing to wait for.</p>
+<p><strong>Cost.</strong> None today. If a server-rendered route is added, the decision must be
+revisited rather than inherited.</p>
+<h2 id="14-no-frontend-unit-test-suite">14. No frontend unit-test suite<a class="headerlink" href="#14-no-frontend-unit-test-suite" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> Seven Playwright journeys, no Jest/Vitest suite.</p>
+<p><strong>Reason.</strong> The UI is mostly declarative rendering over fixtures; the browser
+journeys cover the interactions the thesis depends on. A unit-test layer was
+tried as an improvement and judged a bad trade: the assertions duplicated what
+Playwright already proved, at a higher maintenance cost per unit of confidence.</p>
+<p><strong>Cost.</strong> Pure helpers such as <code>tokenIsExpired</code> and <code>matchedSkills</code> are covered
+only indirectly. This is recorded as a gap, not as a virtue. If the frontend
+grows non-trivial logic, the decision should change.</p>
+<h2 id="15-ci-exists-but-is-called-unproven">15. CI exists, but is called unproven<a class="headerlink" href="#15-ci-exists-but-is-called-unproven" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>.github/workflows/ci.yml</code> mirrors the local gates and is
+described as "configured, not run".</p>
+<p><strong>Reason.</strong> There is no runner or GitHub CLI on the author's machine. Claiming a
+green pipeline without a run would be false.</p>
+<p><strong>Cost.</strong> A first run may reveal environment differences. The alternative —
+omitting CI entirely — would leave the gates undocumented as automation.</p>
+<h2 id="16-the-documentation-site-has-its-own-interpreter">16. The documentation site has its own interpreter<a class="headerlink" href="#16-the-documentation-site-has-its-own-interpreter" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> MkDocs Material runs in <code>docs-site/.venv</code>; the reference generator
+runs on the backend interpreter because it imports the real app.</p>
+<p><strong>Reason.</strong> <code>pip-audit</code> scans the backend environment. Adding a documentation
+theme there would change the audited dependency set for a reason unrelated to
+the service. The generator, by contrast, must import FastAPI and SQLAlchemy to
+read routes and metadata, so it cannot run in the docs environment.</p>
+<p><strong>Cost.</strong> Two commands and two environments to remember. The generated pages
+carry the commit they were produced from, so a stale build is visible rather
+than silent.</p>
+<h2 id="17-reference-pages-are-generated-not-written">17. Reference pages are generated, not written<a class="headerlink" href="#17-reference-pages-are-generated-not-written" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> The endpoint table, schema, test inventory and line counts come
+from <code>tools/gen_reference.py</code>, which imports the app and reads the filesystem.</p>
+<p><strong>Reason.</strong> Prose that restates a route list drifts on the first change. A
+generated page cannot describe a route that does not exist.</p>
+<p><strong>Cost.</strong> The build is not a plain <code>mkdocs build</code>; the generator must run first.
+That step is documented in <a href="../start/quickstart/">Quick start</a>, and the strict
+build fails on a broken link between generated and hand-written pages.</p>
+<h2 id="descoped-deliberately">Descoped, deliberately<a class="headerlink" href="#descoped-deliberately" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Not built</th>
+<th>Why</th>
+<th>What exists instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company-side ranked-candidate API</td>
+<td>Ranking people for employers is the product direction the project deliberately refuses</td>
+<td>The demo ranks four fixtures locally, labelled as fixtures</td>
+</tr>
+<tr>
+<td>Resume file upload and parsing</td>
+<td>A parser without a quality story would add a false capability</td>
+<td>Filename-only selection, with copy saying contents are not read</td>
+</tr>
+<tr>
+<td>A user study with fresh graduates</td>
+<td>Time and ethics approval</td>
+<td>The prototype and the report's design rationale</td>
+</tr>
+<tr>
+<td>Reopen a closed vacancy</td>
+<td>Needs a version policy for a second published revision</td>
+<td>Close is terminal; the error says reopen is deferred</td>
+</tr>
+<tr>
+<td>Reapplication after withdrawal</td>
+<td>Would require an application history model</td>
+<td>Withdrawal is retained; a second apply stays <code>409</code></td>
+</tr>
+<tr>
+<td>Real login, refresh and session management</td>
+<td>Supabase issues tokens; the panel is a developer surface</td>
+<td>Manual token paste with expiry handling</td>
+</tr>
+<tr>
+<td>Admin RBAC and a real moderation API</td>
+<td>Admin actions are fixture-only</td>
+<td>The demo console and its local audit trail</td>
+</tr>
+<tr>
+<td>Distributed rate limiting</td>
+<td>Single instance; the edge is the outer boundary</td>
+<td>Per-process 120/min safeguard, stated as such</td>
+</tr>
+<tr>
+<td>Notifications, chat, email</td>
+<td>Out of scope</td>
+<td>Nothing pretends to send them</td>
+</tr>
+<tr>
+<td>A universal audit log</td>
+<td>Only applications and verification have event tables</td>
+<td>The two append-only trails are described precisely</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is consistent: where something is absent, the interface either
+refuses the operation with an explicit message or labels the substitute as a
+fixture. Nothing is silently stubbed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../testing/gates/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Gates and continuous integration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Gates and continuous integration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../reference/api/" class="md-footer__link md-footer__link--next" aria-label="Next: API endpoints">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                API endpoints
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

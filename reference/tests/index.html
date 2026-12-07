@@ -1,0 +1,2222 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the CareerLens prototype is built: where every piece of code lives, how a request travels, why each boundary is where it is, and what is deliberately not finished.">
+      
+      
+        <meta name="author" content="Pranto Mridha">
+      
+      
+        <link rel="canonical" href="https://cyberpranto.github.io/careerlens-docs/reference/tests/">
+      
+      
+        <link rel="prev" href="../models/">
+      
+      
+        <link rel="next" href="../inventory/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Test inventory - CareerLens — Project Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../styles.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#test-inventory" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CareerLens — Project Documentation" class="md-header__button md-logo" aria-label="CareerLens — Project Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CareerLens — Project Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Test inventory
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CareerLens — Project Documentation" class="md-nav__button md-logo" aria-label="CareerLens — Project Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CareerLens — Project Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/request-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A request, end to end
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code walkthroughs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Code walkthroughs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/frontend-screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The API client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/backend-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/route-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The seven route modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/matching-rubric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The matching rubric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-rights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data rights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and gates
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testing and gates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test inventory
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-playwright-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser (playwright) tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-playwright-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser (playwright) tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="test-inventory">Test inventory<a class="headerlink" href="#test-inventory" title="Permanent link">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Generated page</p>
+<p>Generated by <code>tools/gen_reference.py</code> from the code at commit <code>bb3d6d5</code> on 2026-12-07 13:09 UTC. Do not edit by hand: rerun the script. 127 test definitions (backend functions plus browser journeys).</p>
+</div>
+<p>Backend tests run against a real PostgreSQL database
+(<code>CAREERLENS_TEST_DATABASE_URL</code>), never SQLite: the constraints,
+enum types and <code>ON DELETE</code> behaviour under test only exist there.
+Each module is created from migrations by <code>tests/conftest.py</code>, and
+the suite is truncated between tests. pytest executes slightly more
+cases than the function count below because some tests are
+parametrised; the live gate output is recorded in
+<a href="../../testing/gates/">Gates and continuous integration</a>.</p>
+<p>The browser tests are the Playwright journeys in
+<code>frontend/e2e/demo-journeys.spec.ts</code>; they run against a dedicated
+dev server on port 3100.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Tests</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td>14</td>
+<td>764</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td>6</td>
+<td>184</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td>6</td>
+<td>112</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td>8</td>
+<td>420</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_health.py</code></td>
+<td>4</td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td>7</td>
+<td>601</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_migrations_fresh.py</code></td>
+<td>3</td>
+<td>192</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td>26</td>
+<td>634</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td>5</td>
+<td>324</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td>17</td>
+<td>789</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td>7</td>
+<td>127</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_rate_limit.py</code></td>
+<td>3</td>
+<td>97</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td>14</td>
+<td>363</td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>7</td>
+<td>161</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unit-tests">Unit tests<a class="headerlink" href="#unit-tests" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Function / title</th>
+<th>What it documents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_minimal_config_builds</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_missing_required_config_raises_clear_runtime_error</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_non_test_env_dev_bypass_enabled_raises</code></td>
+<td>AUTH_DEV_BYPASS_ENABLED=true is refused outside the test environment.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_non_test_env_http_jwks_url_raises</code></td>
+<td>Plain-http JWKS URL is refused outside tests (MITM key injection).</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_non_test_env_missing_supabase_keys_raises</code></td>
+<td>Outside tests, missing Supabase auth config fails fast naming the keys.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_non_test_env_whitespace_supabase_value_raises</code></td>
+<td>A whitespace-only key counts as missing (would boot, then reject all).</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_config.py</code></td>
+<td><code>test_test_env_missing_supabase_keys_is_allowed</code></td>
+<td>Test env may omit Supabase config entirely (no fail-fast there).</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_rate_limit.py</code></td>
+<td><code>test_budgets_are_per_client_ip</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_rate_limit.py</code></td>
+<td><code>test_health_and_ready_are_exempt</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_rate_limit.py</code></td>
+<td><code>test_over_budget_request_gets_a_429_envelope</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_alg_none_rejected_before_jwks_fetch</code></td>
+<td>alg=none never reaches the (stubbed) JWKS fetch — 0 calls.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_es256_token_returns_200_on_me</code></td>
+<td>End-to-end with the live-project algorithm: ES256 → GET /me → 200.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_expired_token_rejected</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_expired_token_returns_401_envelope_on_me</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_hs256_rejected_before_jwks_fetch</code></td>
+<td>HS256 dies at the header allowlist — 0 JWKS calls (no key confusion).</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_issuer_prefix_attack_rejected</code></td>
+<td><code>https://x.supabase.co.evil.com</code> must fail an origin prefix check.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_missing_audience_rejected</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_missing_issuer_rejected</code></td>
+<td>iss is required whenever SUPABASE_URL is configured.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_tampered_payload_rejected</code></td>
+<td>Forged payload with the original signature → signature failure.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_valid_es256_token_verifies</code></td>
+<td>Live Supabase issues ES256 — the JWKS EC key must verify it too.</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_valid_rs256_token_verifies</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_valid_token_returns_200_on_me</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_wrong_audience_rejected</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_token_verify.py</code></td>
+<td><code>test_wrong_issuer_rejected</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integration-tests">Integration tests<a class="headerlink" href="#integration-tests" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Function / title</th>
+<th>What it documents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_application_timestamps_share_one_utc_form</code></td>
+<td>F-07 regression: a response mixed <code>+06:00</code> and <code>Z</code> for the same instant.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_apply_closed_or_draft_vacancy_is_vacancy_not_opened</code></td>
+<td>APP-02: not-published and closed vacancies reject with 409, no row.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_apply_rejects_unknown_client_fields</code></td>
+<td>Flow 3: the client never sends an authoritative score — extra fields 422.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_apply_requires_confirmed_profile</code></td>
+<td>A draft-only profile cannot apply — the snapshot must be confirmed.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_apply_snapshots_confirmed_version_and_duplicate_conflicts</code></td>
+<td>APP-01: apply snapshots the CONFIRMED version; a second apply is 409.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_candidate_and_viewer_cannot_set_employer_status</code></td>
+<td>APP-02: only the vacancy's owner/recruiter may transition; 403 otherwise.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_concurrent_confirm_exactly_one_wins</code></td>
+<td>PROFILE-01 (race half): two simultaneous confirms of one revision →</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_confirm_rejects_stale_revision_and_repeat</code></td>
+<td>PROFILE-01 (sequential half): stale revision → revision_conflict; a</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_me_applications_is_own_only</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_shortlist_is_scoped_and_independent_per_vacancy</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_staff_can_review_own_application</code></td>
+<td>The role, not the person, carries authority: an owner who applied to</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_status_foreign_and_missing_application_share_404</code></td>
+<td>A non-member gets the SAME "Application not found." as a missing id.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_withdraw_own_application_only</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_applications.py</code></td>
+<td><code>test_withdrawn_application_keeps_history_and_event_trail</code></td>
+<td>APP-04: a withdrawal is retained (never deleted) and appends an event.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_dev_bypass_token_rejected_when_flag_off</code></td>
+<td>AUTH-01d: gate works — dev-bypass is an ordinary bad token when disabled.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_dev_bypass_token_returns_200</code></td>
+<td>AUTH-01a: dev-bypass accepted only with the flag on in test env.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_garbage_token_returns_401_envelope</code></td>
+<td>AUTH-01c: bypass disabled + garbage bearer → 401 envelope.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_jwks_fetch_failure_returns_401_not_500</code></td>
+<td>RS256-shaped token + unreachable loopback JWKS → 401 (fail closed).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_unsigned_token_returns_401_without_network</code></td>
+<td>Syntactically valid-looking alg=none token → 401 (rejected pre-JWKS).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_auth.py</code></td>
+<td><code>test_me_without_authorization_header_returns_401_envelope</code></td>
+<td>AUTH-01b: missing header → 401, stable envelope, request_id present.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_configured_origin_is_allowed</code></td>
+<td>A listed origin completes preflight and may send Authorization.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_credentials_are_not_enabled</code></td>
+<td>Bearer-token auth: no cookie mode, so no credentialed CORS grant.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_default_allowlist_covers_both_local_hostnames</code></td>
+<td>QA F-03 regression guard: the default must serve the documented local URL.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_multiple_origins_and_actual_request_exposes_request_id</code></td>
+<td>Comma-separated list works, and a real response exposes X-Request-ID.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_no_origin_configured_means_no_cors_headers</code></td>
+<td>Default deployment: closed. A browser call is blocked, not allowed.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_cors.py</code></td>
+<td><code>test_unlisted_origin_is_refused</code></td>
+<td>Only the allow-list is echoed back; any other site gets no grant.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_erase_anonymises_profile_and_removes_derived_rows</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_erase_keeps_closed_vacancy_rows_intact</code></td>
+<td>Erasure touches the candidate's data, never the vacancy lifecycle.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_erase_leaves_other_accounts_untouched</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_erase_requires_typed_confirmation</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_erased_profile_cannot_be_added_as_a_member</code></td>
+<td>A tombstone is not a person: no roster can adopt a deleted candidate.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_export_contains_own_records_and_nothing_else</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_export_unauthenticated_returns_401</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_data_rights.py</code></td>
+<td><code>test_export_without_profile_returns_empty_bundle</code></td>
+<td>A brand-new account exports "nothing" as a 200, not a 404.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_health.py</code></td>
+<td><code>test_health_is_liveness_without_db</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_health.py</code></td>
+<td><code>test_ready_returns_503_envelope_when_database_down</code></td>
+<td>Simulated DB outage: 503 + stable envelope, request_id echoed in body</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_health.py</code></td>
+<td><code>test_ready_returns_ready_against_test_db</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_health.py</code></td>
+<td><code>test_unknown_route_returns_stable_error_envelope</code></td>
+<td>Stable envelope {error:{code,message,field_errors,request_id}} (doc 14 §4).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_golden1_full_applicable_scores_80_0</code></td>
+<td>MATCH-01 hand-computed fixture: 0.45+0.075+0.125+0.15 = 0.8 → 80.0.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_golden2_renormalization_scores_100_0</code></td>
+<td>MATCH-01: only required(0.45)+evidence(0.25) apply → rescaled to 1.0.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_golden3_suppression_null_score</code></td>
+<td>MATCH-01: ZERO profile skills → 201, score null, components stored.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_idempotent_post_returns_same_run</code></td>
+<td>MATCH-01: second POST → 200, same run id, exactly ONE DB row.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_job_matches_isolation_ordering_and_401</code></td>
+<td>MATCH-01: user B sees zero runs; A sees only A's, newest first; 401.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_run_requires_profile_guided_404</code></td>
+<td>No profile linked to the account → the frozen /me/profile 404 body.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_match.py</code></td>
+<td><code>test_match_visibility_gates_return_identical_404</code></td>
+<td>MATCH-01: draft → 404; closed → 404; pending org → 404 (never 403).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_migrations_fresh.py</code></td>
+<td><code>test_applications_migration_downgrades_and_reupgrades</code></td>
+<td>Migrations #6 and #7 reverse cleanly and re-apply: downgrading to</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_migrations_fresh.py</code></td>
+<td><code>test_every_public_table_has_row_level_security</code></td>
+<td>QA F-01 regression guard for the Supabase lockdown migration.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_migrations_fresh.py</code></td>
+<td><code>test_fresh_migration_from_empty_database</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_auto_slug_dedupes_with_suffix</code></td>
+<td>ORG-02: two auto-slugs colliding → second gets <code>-2</code> suffix.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_duplicate_slug_returns_409</code></td>
+<td>ORG-02: explicit duplicate slug → 409 code=conflict, frozen message.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_invalid_contact_email_returns_422</code></td>
+<td>ORG-01: malformed contact_email → 422 (schema regex validator).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_returns_201_pending_with_auto_slug</code></td>
+<td>ORG-01: POST → 201 {id, name, slug, status=pending}; slug auto-generated.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_unauthenticated_returns_401</code></td>
+<td>ORG-01: no Authorization header → 401 stable envelope, nothing created.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_create_validation_failure_returns_422_envelope</code></td>
+<td>ORG-01: name shorter than 2 chars → 422 validation_error + field_errors.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_get_member_returns_200_shape</code></td>
+<td>ORG-03: member sees {id, name, slug, status, contact_email, member_count}.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_get_nonmember_and_missing_return_identical_404</code></td>
+<td>ORG-03: non-member (with a profile) 404 == nonexistent id 404, code+message.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_get_unauthenticated_returns_401</code></td>
+<td>ORG-03: no token → 401 envelope (never 404/403).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_by_recruiter_returns_403</code></td>
+<td>A non-owner member can read nothing here and write nothing: 403.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_defaults_to_viewer</code></td>
+<td>A body without <code>role</code> creates a viewer, the least-privileged role.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_duplicate_returns_409</code></td>
+<td>Doc 14 §3: one membership per organization/user -&gt; 409 membership_exists.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_nonmember_returns_identical_404</code></td>
+<td>Existence leak avoidance: non-member answers the same 404 as a missing org.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_owner_role_rejected_422</code></td>
+<td>Owner is never assignable from a request body (doc 14 §4).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_returns_201_and_appears_in_list</code></td>
+<td>Owner adds a recruiter: 201 with the row shape, then the list shows two members.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_add_unknown_profile_returns_404</code></td>
+<td>A profile id that does not exist is a 404 with its own code, not a 500.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_delete_owner_row_returns_409</code></td>
+<td>Even the owner cannot remove their own owner row (no ownerless org).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_delete_removes_membership_only</code></td>
+<td>204, the row disappears, and the profile itself is untouched.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_patch_changes_role</code></td>
+<td>Owner promotes a viewer to recruiter; the list reflects it.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_patch_foreign_member_returns_404</code></td>
+<td>A member id from another organization is indistinguishable from a missing one.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_patch_owner_row_returns_409</code></td>
+<td>The owner row cannot be demoted, so the org cannot lose its only owner.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_member_writes_unauthenticated_return_401</code></td>
+<td>All three write routes reject a missing token with the stable envelope.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_members_non_owner_member_returns_403</code></td>
+<td>ORG-04: viewer member → 403 forbidden on members list, but 200 on detail.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_members_nonmember_and_missing_return_identical_404</code></td>
+<td>ORG-05: non-member 404 == nonexistent id 404 (same code+message, no 403).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_members_owner_returns_200_list</code></td>
+<td>ORG-04: owner gets {items, total} with member_id/auth_user_id/role/joined_at.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_org.py</code></td>
+<td><code>test_org_members_unauthenticated_returns_401</code></td>
+<td>ORG-05: no token → 401 envelope (never 404/403).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td><code>test_profile_01_create_read_bump_and_idempotent_skills</code></td>
+<td>PROFILE-01: guided 404 → PATCH 201 (rev 1) → PATCH headline 200 (rev 2);</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td><code>test_profile_02_second_account_404_identical_and_isolated</code></td>
+<td>PROFILE-02: another account's miss is the SAME guided body as any other</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td><code>test_profile_03_invalid_enum_returns_validation_envelope</code></td>
+<td>PROFILE-03: job_type="banana" → 422 validation_error + field_errors</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td><code>test_profile_patch_empty_body_returns_422</code></td>
+<td>At least one field is required: {} → 422 validation_error, no creation.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_profile.py</code></td>
+<td><code>test_profile_unauthenticated_returns_401_get_and_patch</code></td>
+<td>No token → 401 stable envelope on BOTH verbs (never 404/422/500).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_public_feed_filters_bounds_and_total</code></td>
+<td>QA F-05 / F-06: filters narrow the feed, <code>total</code> is the full match count,</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_create_nonmember_and_missing_org_identical_404</code></td>
+<td>VAC-02: non-member POST 404 == nonexistent-org POST 404 (no leak).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_create_role_gate</code></td>
+<td>Create: owner/recruiter → 201; viewer member → 403 forbidden.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_lifecycle_conflicts</code></td>
+<td>VAC-03: draft PATCH 200; published/closed guards → 409 conflict.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_nonmember_and_missing_vacancy_identical_404</code></td>
+<td>MINOR: vacancy-level existence leak — publish/close/patch on a missing</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_oversized_salary_returns_422_not_500</code></td>
+<td>MAJOR #1: salary beyond numeric(12,2) must be 422, never psycopg → 500.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_patch_merged_inverted_range_returns_422</code></td>
+<td>MAJOR #2: one-sided PATCH against the stored pair must 422 (no inversion).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_patch_non_owner_member_returns_403</code></td>
+<td>A non-owner member gets 403 (not 404) and cannot change anything.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_patch_requirements_capped_at_30</code></td>
+<td>MINOR: the 30-tag create cap must not be bypassable via PATCH.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_public_list_visibility_filters</code></td>
+<td>VAC-03: closed / draft / unverified-org vacancies are ABSENT.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_publish_expected_revision_conflict</code></td>
+<td>CONTRACTS Flow 2: stale expected_revision → 409 revision_conflict.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_publish_happy_path_and_public_list</code></td>
+<td>VAC-01: create draft → publish → 200 published + GET /vacancies has it.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_publish_pending_org_forbidden</code></td>
+<td>VAC-02: pending org → 403 organization_unverified; vacancy stays draft.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_publish_unauthenticated_returns_401</code></td>
+<td>No token → 401 stable envelope (never 403/404).</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_recruiter_can_patch_and_viewer_cannot_publish</code></td>
+<td>doc 14 §2 matrix: recruiter edits own-org drafts; viewer cannot publish.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_recruiter_can_publish</code></td>
+<td>MINOR: recruiter (not just owner) publishes an own-org vacancy.</td>
+</tr>
+<tr>
+<td><code>tests/integration/test_vacancy.py</code></td>
+<td><code>test_vacancy_rejected_org_publish_returns_403</code></td>
+<td>MINOR: checklist §3.1 names pending/REJECTED — rejected is tested too.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="browser-playwright-tests">Browser (playwright) tests<a class="headerlink" href="#browser-playwright-tests" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Function / title</th>
+<th>What it documents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>browses, filters and opens an explained match</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>saves a vacancy and finds it under Saved jobs</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>renders the API panel and keeps the honesty boundary</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>says the backend is waking while the first probe is still in flight</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>degrades to a readable error when the API is unreachable</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>an unknown URL shows the custom 404 with a way home</code></td>
+</tr>
+<tr>
+<td><code>frontend/e2e/demo-journeys.spec.ts</code></td>
+<td>—</td>
+<td><code>approves a pending organization and records the audit entry</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../models/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Database schema">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Database schema
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../inventory/" class="md-footer__link md-footer__link--next" aria-label="Next: Code inventory">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Code inventory
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

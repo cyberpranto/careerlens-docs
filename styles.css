@@ -1,0 +1,65 @@
+/* Brand touches only: Material's theme handles everything structural. */
+
+:root {
+  --careerlens-green: #3f6b4a;
+  --careerlens-soft: #eef3e8;
+}
+
+[data-md-color-scheme="slate"] {
+  --careerlens-soft: #223026;
+}
+
+/* Data tables are read as data, not prose: tighter and left-aligned. Material
+   gives every header cell a 5rem minimum and 1.25em of side padding — roughly
+   100 px per column before any content — so a six- or seven-column reference
+   table grew wider than this column and its right-hand columns sat outside the
+   page. Denser cells plus breaking long tokens (route paths, constraint names,
+   identifiers) keeps every column on screen; the values still copy intact when
+   selected. */
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.6rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset table:not([class]) th {
+  min-width: 0;
+  /* Header words are short ("Method", "Status"): breaking them reads as a bug. */
+  overflow-wrap: normal;
+  background-color: var(--careerlens-soft);
+  font-weight: 600;
+}
+
+/* On a narrow screen a table still cannot fit; Material scrolls it at the
+   content edge, so make that scrollbar visible rather than implied. */
+.md-typeset .md-typeset__scrollwrap {
+  scrollbar-width: thin;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.78rem;
+}
+
+/* A generated page should look generated. */
+.md-typeset .admonition.note {
+  border-left-width: 3px;
+}
+
+/* Text diagrams are preformatted: keep them from wrapping mid-figure. */
+.md-typeset pre > code {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+@media print {
+  .md-sidebar,
+  .md-header,
+  .md-footer {
+    display: none;
+  }
+}
