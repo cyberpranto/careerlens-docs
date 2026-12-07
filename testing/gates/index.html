@@ -1650,6 +1650,12 @@ defect, and pretending they were PASS would make the script useless.</p>
 trusted: <code>validation</code> is set to warn on omitted files, absolute links,
 unrecognised links and broken anchors, and strict mode turns those warnings
 into a failure.</p>
+<p>The built site is served from <a href="https://cyberpranto.github.io/careerlens-docs/">https://cyberpranto.github.io/careerlens-docs/</a>.
+GitHub Pages cannot serve a site from a private repository on a free plan, so
+<code>docs-site/publish.ps1</code> pushes the build output to the public
+<code>cyberpranto/careerlens-docs</code> repository; that is a copy of <code>docs-site/site</code>, not
+a second source of truth. The publish workflow, and what does and does not become
+public, are in <a href="../../start/quickstart/#where-the-site-is-published">Quick start</a>.</p>
 <p>The built pages run no third-party JavaScript. The three diagrams are
 preformatted text rather than a diagram library, so they survive offline and
 print; the only external request is Material's Google Fonts stylesheet, which

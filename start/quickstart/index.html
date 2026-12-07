@@ -460,6 +460,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="This documentation site">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-site-is-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the site is published
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1408,6 +1425,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="This documentation site">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-site-is-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the site is published
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1554,6 +1588,20 @@ and <code>db_reset.ps1</code> refuses to touch a cluster it does not own.</p>
 app to read its routes, models and tests. MkDocs runs on its own interpreter so
 that adding a documentation theme can never change the backend's dependency
 audit.</p>
+<h3 id="where-the-site-is-published">Where the site is published<a class="headerlink" href="#where-the-site-is-published" title="Permanent link">#</a></h3>
+<p>The built site is live at
+<a href="https://cyberpranto.github.io/careerlens-docs/">https://cyberpranto.github.io/careerlens-docs/</a>. GitHub Pages on a private
+repository needs a paid plan, so the build output is published to a separate
+public repository, <code>cyberpranto/careerlens-docs</code>, which contains nothing but the
+HTML, CSS, search index and a <code>robots.txt</code> that keeps it out of search results.
+The source and the whole application stay in the private repository.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd </span><span class="n">docs-site</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">.\</span><span class="n">publish</span><span class="p">.</span><span class="n">ps1</span>              <span class="c"># build --strict, then push site/ to the public repo</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">.\</span><span class="n">publish</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-NoBuild</span>     <span class="c"># push the existing build</span>
+</code></pre></div>
+<p><code>publish.ps1</code> commits with the source commit in the message (<code>docs: publish
+250310d</code>), so the published snapshot can be traced back to a source state. Pages
+rebuilds within about a minute of the push.</p>
 
 
 
