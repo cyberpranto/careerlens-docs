@@ -1767,6 +1767,12 @@ that variable.</p>
   on 5433. That remains the one place the project runs against a database it did
   not create itself, and it is now covered on every push.</li>
 </ul>
+<p>A second workflow, <code>.github/workflows/keepalive.yml</code>, is not a gate. It runs
+daily and calls <code>/api/v1/ready</code>, which performs a real query, so the free
+Supabase project keeps counting as active instead of pausing after seven idle
+days. Its first manual dispatch answered <code>{"status":"ready","database":"ok"}</code>
+and passed; the reasoning is in
+<a href="../../start/environments/#keeping-the-free-database-active">Environments</a>.</p>
 <h2 id="hosted-evidence">Hosted evidence<a class="headerlink" href="#hosted-evidence" title="Permanent link">#</a></h2>
 <p>Recorded after the final deploy, from the deployed pair rather than from local
 processes:</p>
