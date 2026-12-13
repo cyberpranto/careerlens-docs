@@ -1204,10 +1204,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-ci-exists-but-is-called-unproven" class="md-nav__link">
+  <a href="#15-ci-was-called-unproven-and-the-claim-was-wrong" class="md-nav__link">
     <span class="md-ellipsis">
       
-        15. CI exists, but is called unproven
+        15. CI was called unproven, and the claim was wrong
       
     </span>
   </a>
@@ -1617,10 +1617,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-ci-exists-but-is-called-unproven" class="md-nav__link">
+  <a href="#15-ci-was-called-unproven-and-the-claim-was-wrong" class="md-nav__link">
     <span class="md-ellipsis">
       
-        15. CI exists, but is called unproven
+        15. CI was called unproven, and the claim was wrong
       
     </span>
   </a>
@@ -1807,13 +1807,22 @@ Playwright already proved, at a higher maintenance cost per unit of confidence.<
 <p><strong>Cost.</strong> Pure helpers such as <code>tokenIsExpired</code> and <code>matchedSkills</code> are covered
 only indirectly. This is recorded as a gap, not as a virtue. If the frontend
 grows non-trivial logic, the decision should change.</p>
-<h2 id="15-ci-exists-but-is-called-unproven">15. CI exists, but is called unproven<a class="headerlink" href="#15-ci-exists-but-is-called-unproven" title="Permanent link">#</a></h2>
-<p><strong>Decision.</strong> <code>.github/workflows/ci.yml</code> mirrors the local gates and is
-described as "configured, not run".</p>
-<p><strong>Reason.</strong> There is no runner or GitHub CLI on the author's machine. Claiming a
-green pipeline without a run would be false.</p>
-<p><strong>Cost.</strong> A first run may reveal environment differences. The alternative —
-omitting CI entirely — would leave the gates undocumented as automation.</p>
+<h2 id="15-ci-was-called-unproven-and-the-claim-was-wrong">15. CI was called unproven, and the claim was wrong<a class="headerlink" href="#15-ci-was-called-unproven-and-the-claim-was-wrong" title="Permanent link">#</a></h2>
+<p><strong>Decision.</strong> <code>.github/workflows/ci.yml</code> mirrors the local gates and is the
+project's only automated gate.</p>
+<p><strong>Reason.</strong> The workflow was written to run on GitHub's runners rather than on
+the author's machine, because there is no runner or GitHub CLI here.</p>
+<p><strong>What actually happened.</strong> The workflow has run on every push since the first
+one. The frontend job passed immediately; the backend job failed on its first
+eleven runs with <code>connection refused</code> to 127.0.0.1:5433, because
+<code>tests/conftest.py</code> force-sets <code>DATABASE_URL</code> from <code>CAREERLENS_TEST_DATABASE_URL</code>
+and the job was exporting the other name. For two days this page and the gates
+page described the workflow as "configured, not run", which was false: it ran
+and it was red. Both pages now say what happened.</p>
+<p><strong>Cost.</strong> The correction is the cost. A red pipeline that nobody reads is worse
+than no pipeline, because it teaches the author to ignore the signal. The fix
+made the test bootstrap read one URL instead of a URL plus a hardcoded triple,
+so the same file now drives the local cluster and the CI service container.</p>
 <h2 id="16-the-documentation-site-has-its-own-interpreter">16. The documentation site has its own interpreter<a class="headerlink" href="#16-the-documentation-site-has-its-own-interpreter" title="Permanent link">#</a></h2>
 <p><strong>Decision.</strong> MkDocs Material runs in <code>docs-site/.venv</code>; the reference generator
 runs on the backend interpreter because it imports the real app.</p>

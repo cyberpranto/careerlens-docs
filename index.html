@@ -1487,12 +1487,12 @@ that produced the committed tree.</p>
 <tr>
 <td><strong>Implemented and verified</strong></td>
 <td>A command or probe was run and its output recorded</td>
-<td>120 backend tests, 7 browser journeys, <code>alembic check</code> no drift, hosted <code>/api/v1/openapi.json</code> with 0 duplicate operation ids</td>
+<td>120 backend tests, 7 browser journeys, <code>alembic check</code> no drift, hosted <code>/api/v1/openapi.json</code> with 0 duplicate operation ids, both CI jobs green on commit <code>c70e953</code></td>
 </tr>
 <tr>
 <td><strong>Configured, not verified</strong></td>
 <td>The file exists and its commands are the ones that pass locally, but it has never executed in its target environment</td>
-<td><code>.github/workflows/ci.yml</code> — no GitHub CLI or runner on the author's machine</td>
+<td>none at present: CI was the last item in this state and it now runs on every push</td>
 </tr>
 <tr>
 <td><strong>Descoped</strong></td>

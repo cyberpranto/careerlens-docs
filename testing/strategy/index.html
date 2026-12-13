@@ -1692,10 +1692,6 @@ re-test evidence is in the report's §12.</p>
 <td>Not run by the author; the local suite uses the dev bypass</td>
 </tr>
 <tr>
-<td>CI on a real runner</td>
-<td>Workflow exists, never executed (no GitHub CLI or runner)</td>
-</tr>
-<tr>
 <td>Visual regression / screenshot diffs</td>
 <td>Not run</td>
 </tr>
@@ -1705,6 +1701,11 @@ re-test evidence is in the report's §12.</p>
 </tr>
 </tbody>
 </table>
+<p>CI has left this table. <code>.github/workflows/ci.yml</code> has run on GitHub's runners
+on every push: the frontend job was green from the start, the backend job failed
+on its first eleven runs because of a database URL bug, and both have passed
+since commit <code>c70e953</code>. The failure history and the fix are in
+<a href="../gates/">Gates and continuous integration</a>.</p>
 <p>The distinction between "tested locally", "verified on the hosted deployment"
 and "configured but never run" is maintained in
 <a href="../gates/">Gates and continuous integration</a> and in <code>frontend/VERIFICATION.md</code>.</p>

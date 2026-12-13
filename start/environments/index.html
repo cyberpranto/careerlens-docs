@@ -508,6 +508,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keeping-the-free-database-active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the free database active
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#security-relevant-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1400,6 +1411,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keeping-the-free-database-active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the free database active
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#security-relevant-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1620,6 +1642,20 @@ Three places respond to this honestly:</p>
   never depend on a sleeping free tier.</li>
 </ul>
 </div>
+<h2 id="keeping-the-free-database-active">Keeping the free database active<a class="headerlink" href="#keeping-the-free-database-active" title="Permanent link">#</a></h2>
+<p>Supabase pauses a free project after seven days without activity, and a paused
+project leaves the API running with no database: <code>/ready</code> fails, <code>/health</code> still
+answers. The project hit that window once, in December 2026, while it was idle
+between work sessions.</p>
+<p><code>.github/workflows/keepalive.yml</code> runs daily and calls <code>/api/v1/ready</code>, which
+performs a real query. <code>/api/v1/health</code> would not do: it never touches
+PostgreSQL, so it proves the process is alive and nothing more. If the response
+stops reporting <code>"database":"ok"</code>, the job fails, which is the signal that the
+project was paused anyway.</p>
+<p>The schedule is daily rather than weekly so that a delayed or skipped run still
+leaves a gap far below the seven-day threshold. GitHub may delay scheduled runs
+under load, so the job is a safety net, not a guarantee: before a demonstration,
+open <code>/api/v1/ready</code> yourself.</p>
 <h2 id="security-relevant-defaults">Security-relevant defaults<a class="headerlink" href="#security-relevant-defaults" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>CORS is closed by default.</strong> The allow-list names this project's origins;

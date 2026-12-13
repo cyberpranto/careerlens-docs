@@ -1072,13 +1072,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#continuous-integration-configured-not-run" class="md-nav__link">
+  <a href="#continuous-integration-two-green-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Continuous integration: configured, not run
+        Continuous integration: two green jobs
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Continuous integration: two green jobs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eleven-red-pushes-came-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eleven red pushes came first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1410,13 +1427,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#continuous-integration-configured-not-run" class="md-nav__link">
+  <a href="#continuous-integration-two-green-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Continuous integration: configured, not run
+        Continuous integration: two green jobs
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Continuous integration: two green jobs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eleven-red-pushes-came-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eleven red pushes came first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1664,7 +1698,7 @@ falls back to the system font stack when it cannot load.</p>
 splitting as Word renders them. There is no Word, LibreOffice or pandoc on the
 author's machine, so the PDF page-by-page eyeball is recorded as <strong>not done</strong>,
 not as passed.</p>
-<h2 id="continuous-integration-configured-not-run">Continuous integration: configured, not run<a class="headerlink" href="#continuous-integration-configured-not-run" title="Permanent link">#</a></h2>
+<h2 id="continuous-integration-two-green-jobs">Continuous integration: two green jobs<a class="headerlink" href="#continuous-integration-two-green-jobs" title="Permanent link">#</a></h2>
 <p><code>.github/workflows/ci.yml</code> mirrors the local gates:</p>
 <table>
 <thead>
@@ -1684,18 +1718,55 @@ not as passed.</p>
 </tr>
 </tbody>
 </table>
-<p>The workflow has <strong>never executed on a runner</strong>. There is no GitHub CLI and no
-runner on the author's machine, so the YAML is syntax-checked only. Two
-consequences are stated rather than glossed:</p>
+<p>Every push runs both. The run on commit <code>c70e953</code> finished in 82 seconds:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Job time</th>
+<th>Lines from its log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend</code></td>
+<td>57 s</td>
+<td><code>120 passed, 1 warning in 5.24s</code>, <code>All checks passed!</code>, <code>No known vulnerabilities found</code></td>
+</tr>
+<tr>
+<td><code>frontend</code></td>
+<td>78 s</td>
+<td><code>Compiled successfully in 3.9s</code>, <code>7 passed (12.4s)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The suite is faster there than here (5.24 s against 13.8 s) because the service
+container starts empty, while the local cluster carries the previous schema and
+rows.</p>
+<h3 id="eleven-red-pushes-came-first">Eleven red pushes came first<a class="headerlink" href="#eleven-red-pushes-came-first" title="Permanent link">#</a></h3>
+<p>The workflow was pushed with the first commit, so it executed immediately. What
+it did not do was pass. The frontend job was green from the start; every backend
+run stopped before collecting a test:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>psycopg.OperationalError: connection failed: connection to server at
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>"127.0.0.1", port 5433 failed: Connection refused
+</code></pre></div>
+<p><code>tests/conftest.py</code> force-sets <code>DATABASE_URL</code> from <code>CAREERLENS_TEST_DATABASE_URL</code>
+so a stray shell variable cannot aim test traffic at the dev database, and it
+rebuilt the host, port, user and password from a hardcoded localhost:5433. The
+workflow exported <code>DATABASE_URL</code> for its 5432 service container, and conftest
+overwrote that before any app import. The safeguard was working exactly as
+specified; CI simply had no way to name its own database. <code>conftest.py</code> now
+parses the whole connection out of the one variable it reads, and the job sets
+that variable.</p>
+<p>Two consequences are recorded rather than smoothed over:</p>
 <ul>
-<li>A first real run may expose environment differences (paths, service
-  readiness, Playwright browser install) that local runs cannot.</li>
-<li>The project does not claim "CI is green". It claims the same commands pass
-  locally.</li>
+<li>Eleven pushes sat red on <code>main</code>. Nothing was gated by them, so no wrong
+  release was shipped, but this page previously said the workflow had never
+  executed on a runner, and that had been false since the first push.</li>
+<li>The 5432 service URL carries a password, unlike the local trust-auth cluster
+  on 5433. That remains the one place the project runs against a database it did
+  not create itself, and it is now covered on every push.</li>
 </ul>
-<p>The CI database URL uses port 5432 and a password, unlike the local trust-auth
-cluster on 5433, which is exactly the kind of difference a first run would
-test.</p>
 <h2 id="hosted-evidence">Hosted evidence<a class="headerlink" href="#hosted-evidence" title="Permanent link">#</a></h2>
 <p>Recorded after the final deploy, from the deployed pair rather than from local
 processes:</p>
@@ -1747,10 +1818,6 @@ build; a dev-only check would not.</p>
 <tr>
 <td>The authenticated hosted loop with a real Supabase token</td>
 <td>No token was supplied for the final probe; local tests use the dev bypass</td>
-</tr>
-<tr>
-<td>CI on a real runner</td>
-<td>No runner available</td>
 </tr>
 <tr>
 <td>Word/LibreOffice pagination check</td>
